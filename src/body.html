@@ -1,0 +1,94 @@
+<div id="menu" class="screen">
+  <div class="menu-card">
+    <canvas id="logoDino" width="360" height="120"></canvas>
+    <h1>SUS-O-SAURUS</h1>
+    <div class="sub">Geomatikum · Bundesstraße 55 · Universität Hamburg</div>
+    <label class="namelbl">Dein Name <input id="pname" maxlength="16" autocomplete="off"></label>
+    <div class="label">Farbe</div>
+    <div id="colors" class="swatches"></div>
+    <div class="label">Dino-Art</div>
+    <div id="species" class="species"></div>
+    <div class="label">Ansicht</div>
+    <div class="viewsel"><button id="v2d" class="on">🗺️ 2D Draufsicht</button><button id="v3d">🧊 3D</button></div>
+    <div class="btns">
+      <button id="btnSolo" class="big">🦖 Allein gegen Bots</button>
+      <button id="btnExplore" class="big explore">🧭 Karte erkunden (Testmodus)</button>
+      <button id="btnHost" class="big">🌐 Online-Raum erstellen</button>
+      <div class="join"><input id="joinCode" placeholder="RAUM-CODE" maxlength="5" autocomplete="off"><button id="btnJoin">Beitreten</button></div>
+    </div>
+    <button id="btnMenuHelp" class="ghostbtn">Wie spielt man?</button>
+    <div id="help" class="help hidden">
+      <p><b>Crew-Dinos</b> lösen Mathe-Aufgaben im ganzen Geomatikum (gelbe <b>!</b>). Sind alle Aufgaben gelöst, gewinnt die Crew – oder wenn alle Impostosaurier ausgestorben sind.</p>
+      <p><b>Impostosaurier</b> fressen Crew-Dinos, krabbeln durch Lüftungsschächte und sabotieren Licht und Aufzüge.</p>
+      <p><b>Steuerung:</b> WASD/Pfeile laufen · E benutzen · R Fossil melden · Q fressen · V Schacht · M Karte. Auf dem Handy: linke Bildschirmhälfte = Joystick.</p>
+      <p><b>Ansicht:</b> 2D-Draufsicht oder 3D – auch mitten im Spiel über den Knopf oben rechts umschaltbar. Im Online-Modus kann jeder seine eigene Ansicht wählen.</p>
+      <p><b>Aufzüge:</b> Wie im echten Geomatikum fährt ein Aufzug nur gerade Etagen (EG ↔ 2. OG), der andere nur ungerade (EG ↔ UG −1). Zum Museum geht's auch über die Treppe im Museum (EG).</p>
+      <p>Wer ein Fossil findet, meldet es – dann wird diskutiert und abgestimmt. Wer rausgewählt wird, stirbt aus. ☄️</p>
+    </div>
+  </div>
+</div>
+
+<div id="lobby" class="screen hidden">
+  <div class="lobby-card">
+    <h2>Lobby · Foyer Geomatikum</h2>
+    <div id="roomInfo"></div>
+    <div class="lobbycols">
+      <div><div class="label">Dinos im Raum</div><div id="plist"></div></div>
+      <div><div class="label">Einstellungen</div><div id="settingsBox"></div></div>
+    </div>
+    <div class="lobbybtns">
+      <button id="btnStart" class="big">▶ Spiel starten</button>
+      <div id="waitHost" class="hidden">Warte, bis der Host startet …</div>
+      <button id="btnLeave" class="ghostbtn">Verlassen</button>
+    </div>
+  </div>
+</div>
+
+<div id="game" class="screen hidden">
+  <canvas id="cv"></canvas>
+  <canvas id="gl" class="hidden"></canvas>
+  <canvas id="ov" class="hidden"></canvas>
+  <div id="joyzone"></div>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="hud">
+    <div id="taskPanel">
+      <div class="progwrap"><div id="progbar"></div><span>Aufgaben gesamt</span></div>
+      <button id="taskToggle">Aufgaben ▾</button>
+      <div id="tasklist"></div>
+    </div>
+    <div id="roomLabel"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="prompt"></div>
+    <button id="btnMap" title="Karte (M)">🗺️</button>
+    <button id="btnQuit" title="Zum Menü">✕</button>
+    <button id="btnView" title="2D/3D umschalten">3D</button>
+    <div id="actions">
+      <div id="ventNav" class="hidden"><button id="ventL">◀</button><button id="ventR">▶</button></div>
+      <div id="sabMenu" class="hidden"><button id="sabLights">⚡ Licht aus</button><button id="sabLift">🛗 Aufzüge stören</button></div>
+      <button id="bSab" class="act sab hidden">☠️<span>Sabotage</span><small></small></button>
+      <button id="bVent" class="act vent hidden">🕳️<span>Schacht</span><small>V</small></button>
+      <button id="bKill" class="act kill hidden">🦷<span>Fressen</span><small>Q</small></button>
+      <button id="bReport" class="act report">📣<span>Melden</span><small>R</small></button>
+      <button id="bUse" class="act use">✋<span>Benutzen</span><small>E</small></button>
+    </div>
+    <div id="mapwrap" class="hidden"><div id="mapTitle"></div><canvas id="minimap"></canvas></div>
+  </div>
+  <div id="fade"></div>
+</div>
+
+<div id="modal" class="hidden"><div class="mbox"><div class="mhead"><span id="mtitle"></span><button id="mclose">✕</button></div><div id="mbody"></div></div></div>
+<div id="reveal" class="overlay hidden"></div>
+<div id="meeting" class="overlay hidden">
+  <div class="meetbox">
+    <div id="mhead"></div>
+    <div id="mtimer"></div>
+    <div class="meetcols">
+      <div><div id="mgrid"></div><button id="mskip">Abstimmung überspringen</button><div class="mhint">Klicke einen Dino an und bestätige deine Stimme.</div></div>
+      <div class="mchat"><div id="mchatlog"></div><input id="mchatin" maxlength="140" autocomplete="off"></div>
+    </div>
+  </div>
+</div>
+<div id="ejectOv" class="overlay hidden"><canvas id="ejectCv"></canvas><div id="ejectTxt"></div></div>
+<div id="endOv" class="overlay hidden"></div>
+<div id="deathOv" class="overlay hidden"></div>
+<div id="toast"></div>
